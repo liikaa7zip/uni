@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="UNI Holdings LLC — A diverse ecosystem of companies empowering industries and transforming lives across Cambodia and beyond.">
+<meta name="keywords" content="UNI Holdings, Cambodia, investment, real estate, e-commerce, manufacturing, media, beauty">
+<title>UNI Holdings LLC — Empowering Industries, Transforming Lives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===================== RESET & BASE ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #05080f;
+    color: #e8ecf4;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ===================== TOKENS ===================== */
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --blue: #1a6bcc;
+    --blue-bright: #2d8cff;
+    --deep: #05080f;
+    --surface: #0d1424;
+    --card: #111827;
+    --card-border: rgba(255,255,255,0.07);
+    --text: #e8ecf4;
+    --muted: #8b93a5;
+    --accent: #c9a84c;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow: 0 24px 64px rgba(0,0,0,0.6);
+  }
+
+  /* ===================== SCROLLBAR ===================== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ===================== NAV ===================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5%;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(5,8,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--blue));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 18px; color: #fff;
+  }
+  .nav-logo-text { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 15px; color: var(--text); letter-spacing: 0.05em; }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: #05080f;
+    padding: 10px 24px; border-radius: 24px;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+  .nav-mobile-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav-mobile-btn span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; transition: 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0; z-index: 99;
+    background: rgba(5,8,15,0.98); backdrop-filter: blur(20px);
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text); text-decoration: none; font-size: 22px; font-weight: 500; transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,107,204,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 70%, rgba(201,168,76,0.1) 0%, transparent 50%),
+      linear-gradient(160deg, #05080f 0%, #0a1220 50%, #05080f 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 100%);
+  }
+  .hero-orb {
+    position: absolute; z-index: 1; border-radius: 50%;
+    filter: blur(80px); opacity: 0.5;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .hero-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(26,107,204,0.4), transparent); top: -100px; right: -100px; }
+  .hero-orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(201,168,76,0.3), transparent); bottom: 100px; left: 5%; animation-delay: -4s; }
+  @keyframes orbFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.08);
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 32px;
+    font-size: 12px; font-weight: 600; color: var(--gold);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--text); margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title .line-accent { color: var(--gold); display: block; }
+  .hero-title .line-blue { color: var(--blue-bright); }
+
+  .hero-desc {
+    font-size: 18px; color: var(--muted);
+    max-width: 560px; margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.2s ease both;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #b8922c);
+    color: #05080f; padding: 16px 36px;
+    border-radius: 50px; font-size: 15px; font-weight: 700;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(201,168,76,0.4); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--text);
+    padding: 16px 36px; border-radius: 50px;
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: var(--gold-dim); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    z-index: 2; width: 420px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 20px;
+    backdrop-filter: blur(10px);
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  .hero-card:nth-child(2) { animation-delay: -2s; }
+  .hero-card:nth-child(3) { animation-delay: -4s; }
+  .hero-card:nth-child(4) { animation-delay: -1s; }
+  @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .hero-card-icon { font-size: 28px; margin-bottom: 8px; }
+  .hero-card-name { font-size: 12px; font-weight: 700; color: var(--text); letter-spacing: 0.06em; }
+  .hero-card-type { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ===================== SECTION WRAPPER ===================== */
+  section { padding: 100px 5%; }
+  .section-tag {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--gold); letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 700; color: var(--text); line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .section-title .accent { color: var(--gold); }
+  .section-desc { font-size: 17px; color: var(--muted); max-width: 640px; line-height: 1.8; }
+
+  /* ===================== ABOUT ===================== */
+  #about { background: var(--surface); position: relative; overflow: hidden; }
+  #about::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 100% 50%, rgba(26,107,204,0.08) 0%, transparent 60%);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-left { position: relative; z-index: 1; }
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-style: italic;
+    color: var(--text); border-left: 3px solid var(--gold);
+    padding-left: 24px; margin: 32px 0;
+    line-height: 1.6;
+  }
+  .about-values {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 40px;
+  }
+  .value-chip {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .value-chip-icon { font-size: 22px; }
+  .value-chip-text { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.04em; }
+
+  .about-right { position: relative; z-index: 1; }
+  .about-mission-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 40px;
+    margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .about-mission-card::after {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--gold), var(--blue));
+  }
+  .about-mission-label {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .about-mission-text { font-size: 15px; color: var(--muted); line-height: 1.8; }
+
+  /* ===================== ECOSYSTEM ===================== */
+  #ecosystem { background: var(--deep); }
+  .ecosystem-intro { margin-bottom: 60px; }
+  .ecosystem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .eco-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 36px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .eco-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.35);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.15);
+  }
+  .eco-card::before {
+    content: ''; position: absolute;
+    inset: 0; border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent 50%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .eco-card:hover::before { opacity: 1; }
+  .eco-card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 20px; display: block;
+  }
+  .eco-card-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .eco-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: var(--text);
+    margin-bottom: 8px;
+  }
+  .eco-card-spec {
+    font-size: 12px; color: var(--gold); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .eco-card-desc { font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .eco-card-contact {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px; color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Category header cards */
+  .eco-category-banner {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 0; margin-top: 20px;
+  }
+  .eco-category-banner:first-child { margin-top: 0; }
+  .eco-category-label {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .eco-category-line { flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+
+  /* ===================== CHAIRWOMAN ===================== */
+  #chairwoman { background: var(--surface); position: relative; overflow: hidden; }
+  #chairwoman::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 0% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 100% 50%, rgba(26,107,204,0.07) 0%, transparent 60%);
+  }
+  .chair-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+  .chair-portrait-wrap { position: relative; }
+  .chair-portrait-bg {
+    width: 100%; aspect-ratio: 3/4; max-width: 360px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--card) 0%, #1a2438 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chair-portrait-inner {
+    font-size: 100px; opacity: 0.15;
+  }
+  .chair-portrait-badge {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    background: rgba(5,8,15,0.9); backdrop-filter: blur(10px);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px; padding: 16px 20px;
+  }
+  .chair-portrait-badge-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; color: var(--text);
+  }
+  .chair-portrait-badge-title { font-size: 12px; color: var(--gold); letter-spacing: 0.06em; margin-top: 4px; }
+
+  .chair-degree-badge {
+    position: absolute; top: 24px; right: -24px;
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 12px 16px;
+    font-size: 12px; color: var(--muted); max-width: 180px;
+    text-align: center;
+  }
+  .chair-degree-badge strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 2px; }
+
+  .chair-content { }
+  .chair-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 2.5vw, 32px); font-style: italic;
+    color: var(--text); line-height: 1.5;
+    margin: 32px 0; position: relative; padding-left: 0;
+  }
+  .chair-quote::before {
+    content: '\201C';
+    font-size: 80px; color: var(--gold); opacity: 0.3;
+    font-style: normal;
+    position: absolute; top: -20px; left: -10px; line-height: 1;
+  }
+  .chair-quote-attr { font-size: 13px; color: var(--gold); margin-top: 16px; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; }
+  .chair-bio { font-size: 16px; color: var(--muted); line-height: 1.85; margin-bottom: 32px; }
+  .chair-pillars {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px;
+  }
+  .chair-pillar {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 100px; padding: 8px 18px;
+    font-size: 13px; color: var(--gold); font-weight: 500;
+  }
+
+  /* ===================== WHY JOIN ===================== */
+  #careers { background: var(--deep); }
+  .careers-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center; margin-top: 60px;
+  }
+  .careers-features { display: flex; flex-direction: column; gap: 24px; }
+  .feature-row {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px; background: var(--card);
+    border: 1px solid var(--card-border); border-radius: var(--radius);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .feature-row:hover { border-color: rgba(201,168,76,0.3); transform: translateX(6px); }
+  .feature-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .feature-text-wrap { }
+  .feature-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .feature-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .careers-visual {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 24px; padding: 48px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .careers-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.1), transparent 60%);
+  }
+  .careers-visual-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; color: var(--text);
+    margin-bottom: 16px; position: relative;
+  }
+  .careers-visual-sub { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 40px; position: relative; }
+  .careers-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; position: relative;
+  }
+  .careers-stat {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 24px;
+  }
+  .careers-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--gold);
+  }
+  .careers-stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .careers-cta {
+    margin-top: 40px; position: relative;
+  }
+
+  /* ===================== COUNTER ===================== */
+  .counter { display: inline-block; }
+
+  /* ===================== CONTACT ===================== */
+  #contact { background: var(--surface); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 60px; }
+  .contact-info { }
+  .contact-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .contact-item:last-of-type { border-bottom: none; }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .contact-item-label { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-item-value { font-size: 15px; color: var(--text); }
+  .contact-item-value a { color: var(--text); text-decoration: none; }
+  .contact-item-value a:hover { color: var(--gold); }
+
+  .contact-actions {
+    margin-top: 40px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .contact-btn {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 24px; border-radius: 14px; text-decoration: none;
+    font-size: 15px; font-weight: 600; transition: transform 0.2s, opacity 0.2s;
+  }
+  .contact-btn:hover { transform: translateX(4px); opacity: 0.9; }
+  .contact-btn-telegram { background: linear-gradient(135deg, #2aabee, #1a8dc7); color: #fff; }
+  .contact-btn-whatsapp { background: linear-gradient(135deg, #25d366, #1aad52); color: #fff; }
+  .contact-btn-web { background: var(--card); border: 1px solid var(--card-border); color: var(--text); }
+  .contact-btn-icon { font-size: 22px; }
+
+  .contact-map {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .contact-map-header {
+    padding: 28px; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .contact-map-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .contact-map-sub { font-size: 13px; color: var(--muted); }
+  .contact-map-body { padding: 28px; }
+  .map-address-block {
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px; padding: 20px;
+    font-size: 14px; color: var(--muted); line-height: 1.7;
+  }
+  .map-address-block strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: #03050a;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 60px 5% 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 60px;
+  }
+  .footer-brand { }
+  .footer-logo {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .footer-logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold), var(--blue));
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 900; font-size: 18px; color: #fff;
+  }
+  .footer-logo-name { font-weight: 600; font-size: 16px; }
+  .footer-brand-desc { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 280px; }
+  .footer-col-title { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin-bottom: 28px; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 16px; }
+  .footer-copy { font-size: 13px; color: var(--muted); }
+  .footer-copy span { color: var(--gold); }
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-social {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .footer-social:hover { background: var(--gold-dim); border-color: rgba(201,168,76,0.4); }
+
+  /* ===================== FLOATING CTA ===================== */
+  .float-cta {
+    position: fixed; bottom: 32px; right: 32px; z-index: 50;
+    display: flex; flex-direction: column; gap: 10px;
+    align-items: flex-end;
+  }
+  .float-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-btn:hover { transform: scale(1.1); box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+  .float-btn-up { background: var(--card); border: 1px solid var(--card-border); color: var(--text); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .float-btn-up.show { opacity: 1; pointer-events: auto; }
+  .float-btn-tg { background: linear-gradient(135deg, #2aabee, #1a8dc7); }
+  .float-btn-wa { background: linear-gradient(135deg, #25d366, #1aad52); }
+
+  /* ===================== SCROLL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-left.visible { opacity: 1; transform: none; }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-right.visible { opacity: 1; transform: none; }
+
+  /* ===================== ECOSYSTEM FLOW VISUAL ===================== */
+  .flow-container {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 24px; padding: 48px; margin-top: 60px;
+    position: relative; overflow: hidden;
+  }
+  .flow-title {
+    text-align: center; font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700; color: var(--text);
+    margin-bottom: 48px;
+  }
+  .flow-center {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .flow-hub {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: 20px; color: #fff;
+    box-shadow: 0 0 40px rgba(201,168,76,0.4);
+    animation: glowPulse 3s ease-in-out infinite;
+    position: relative; z-index: 1;
+  }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 40px rgba(201,168,76,0.4); }
+    50% { box-shadow: 0 0 80px rgba(201,168,76,0.7), 0 0 120px rgba(26,107,204,0.3); }
+  }
+  .flow-spokes {
+    width: 100%; display: flex; justify-content: space-around;
+    flex-wrap: wrap; gap: 16px; margin-top: -24px; position: relative;
+  }
+  .flow-spoke {
+    text-align: center; padding: 16px 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; min-width: 100px;
+    font-size: 12px; color: var(--muted); font-weight: 500;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .flow-spoke:hover { border-color: rgba(201,168,76,0.3); background: var(--gold-dim); }
+  .flow-spoke-icon { font-size: 20px; margin-bottom: 6px; display: block; }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1024px) {
+    .hero-visual { display: none; }
+    .about-grid, .chair-grid, .careers-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .chair-degree-badge { display: none; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 70px 5%; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-mobile-btn { display: block; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .about-values { grid-template-columns: 1fr; }
+    .careers-stats { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">U</div>
+    <span class="nav-logo-text"><span>UNI</span> Holdings LLC</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#chairwoman">Leadership</a></li>
+    <li><a href="#careers">Careers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Partner With Us</a>
+  <button class="nav-mobile-btn" id="mobileToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#ecosystem" onclick="closeMobile()">Ecosystem</a>
+  <a href="#chairwoman" onclick="closeMobile()">Leadership</a>
+  <a href="#careers" onclick="closeMobile()">Careers</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Cambodia's Multi-Industry Holding Group</div>
+    <h1 class="hero-title">
+      Empowering Industries,<br>
+      <span class="line-accent">Transforming Lives</span>
+    </h1>
+    <p class="hero-desc">
+      UNI Holdings LLC is a dynamic ecosystem of companies united by a shared vision — to create sustainable value across real estate, finance, trade, manufacturing, technology, and creative industries in Cambodia and beyond.
+    </p>
+    <div class="hero-actions">
+      <a href="#ecosystem" class="btn-primary">Explore Our Ecosystem →</a>
+      <a href="#contact" class="btn-ghost">Partner With Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="counter" data-target="9">0</span>+</div>
+        <div class="hero-stat-label">Companies</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="counter" data-target="7">0</span></div>
+        <div class="hero-stat-label">Industries</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="counter" data-target="1">0</span></div>
+        <div class="hero-stat-label">Unified Vision</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-icon">🏢</div>
+      <div class="hero-card-name">REAL ESTATE</div>
+      <div class="hero-card-type">Unique Noble Inv.</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">💹</div>
+      <div class="hero-card-name">FUND MGMT</div>
+      <div class="hero-card-type">ID Capital Plc</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🌾</div>
+      <div class="hero-card-name">AGRICULTURE</div>
+      <div class="hero-card-type">PINEX Agro</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🛒</div>
+      <div class="hero-card-name">E-COMMERCE</div>
+      <div class="hero-card-type">Ballangk Mall</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal-left">
+      <div class="section-tag">Our Identity</div>
+      <h2 class="section-title">More Than a <span class="accent">Company</span> — An Ecosystem</h2>
+      <p class="section-desc">
+        UNI Holdings LLC is built on the belief that meaningful growth happens when industries collaborate, not just compete. We bring together nine distinct businesses under one roof, each powered by deep expertise and guided by shared values.
+      </p>
+      <blockquote class="about-quote">
+        "UNI Group is a diverse ecosystem of companies committed to innovation, excellence, and collaboration. Together, we shape industries and create opportunities in Cambodia and beyond."
+      </blockquote>
+      <div class="about-values">
+        <div class="value-chip"><div class="value-chip-icon">🤝</div><div class="value-chip-text">Unity</div></div>
+        <div class="value-chip"><div class="value-chip-icon">💡</div><div class="value-chip-text">Innovation</div></div>
+        <div class="value-chip"><div class="value-chip-icon">⭐</div><div class="value-chip-text">Excellence</div></div>
+        <div class="value-chip"><div class="value-chip-icon">📈</div><div class="value-chip-text">Growth</div></div>
+      </div>
+    </div>
+    <div class="about-right reveal-right">
+      <div class="about-mission-card">
+        <div class="about-mission-label">Our Philosophy</div>
+        <p class="about-mission-text">
+          We believe that sustainable success comes from building ecosystems — not just businesses. By aligning our companies around shared purpose, we amplify collective impact and open doors that no single entity could unlock alone.
+        </p>
+      </div>
+      <div class="about-mission-card">
+        <div class="about-mission-label">Our Mission</div>
+        <p class="about-mission-text">
+          To create value across industries through collaboration, expertise, and an unwavering commitment to excellence. We support businesses and individuals in achieving their goals through strategic investments, innovative solutions, and world-class professional services.
+        </p>
+      </div>
+      <div class="about-mission-card">
+        <div class="about-mission-label">Our Vision</div>
+        <p class="about-mission-text">
+          To be Southeast Asia's most trusted and impactful multi-industry holding group — one that elevates communities, empowers entrepreneurs, and leaves a lasting legacy of economic and social transformation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem">
+  <div class="ecosystem-intro reveal">
+    <div class="section-tag">Our Portfolio</div>
+    <h2 class="section-title">The UNI <span class="accent">Ecosystem</span></h2>
+    <p class="section-desc">Nine specialized companies spanning seven industries — each a leader in its domain, each stronger as part of the whole.</p>
+  </div>
+
+  <div class="ecosystem-grid">
+
+    <!-- Property -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">Property Development & Agency</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Real Estate</span>
+      <div class="eco-card-icon">🏗️</div>
+      <div class="eco-card-name">Unique Noble Investment</div>
+      <div class="eco-card-spec">Real Estate & Asset Management</div>
+      <p class="eco-card-desc">Specializing in acquiring, developing, and managing high-value commercial properties, residential developments, and strategic land investments. Our team identifies below-market assets and transforms them into high-yield opportunities for our clients.</p>
+      <div class="eco-card-contact">📞 +855 95 224 424</div>
+    </div>
+
+    <!-- Finance -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">Fund Management</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Finance</span>
+      <div class="eco-card-icon">📊</div>
+      <div class="eco-card-name">ID Capital Plc</div>
+      <div class="eco-card-spec">Investment & Capital Growth</div>
+      <p class="eco-card-desc">Managing and growing investment portfolios through strategic market intelligence and data-driven research. We provide customized solutions for businesses and high-net-worth individuals — spanning venture capital, private equity, and structured financial instruments.</p>
+      <div class="eco-card-contact">📞 +855 12 788 206</div>
+    </div>
+
+    <!-- Trading -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">Trading & Commodity</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Global Trade</span>
+      <div class="eco-card-icon">🌍</div>
+      <div class="eco-card-name">Unique Noble Trading</div>
+      <div class="eco-card-spec">Global Export of Cambodian Products</div>
+      <p class="eco-card-desc">Connecting Cambodian producers to international markets through efficient logistics, competitive pricing, and adherence to global trade standards. Our portfolio spans agricultural products, textiles, and premium consumer goods — connecting local talent with global demand.</p>
+      <div class="eco-card-contact">📞 +855 95 224 424</div>
+    </div>
+
+    <!-- Manufacturing -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">Manufacturing</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Agro-Processing</span>
+      <div class="eco-card-icon">🌱</div>
+      <div class="eco-card-name">PINEX Agro Co., Ltd.</div>
+      <div class="eco-card-spec">Cashew Nut Processing & Value Addition</div>
+      <p class="eco-card-desc">Pioneering Cambodia's cashew industry through advanced processing, sustainable farming partnerships, and value-added manufacturing. Operating across 108 hectares, PINEX Agro drives economic growth while minimizing environmental impact through responsible production.</p>
+      <div class="eco-card-contact">📞 +855 12 771 774</div>
+    </div>
+
+    <!-- Handicraft -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">Handicraft & Packaging</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Heritage Brand</span>
+      <div class="eco-card-icon">🏺</div>
+      <div class="eco-card-name">Sovannaphumi Handicraft</div>
+      <div class="eco-card-spec">Premium Artisanal Product Packaging</div>
+      <p class="eco-card-desc">Transforming 100% authentic Khmer agricultural resources into world-class premium products. Sovannaphumi merges traditional Khmer craftsmanship with modern luxury packaging — delivering "Golden Quality" that supports local farming families and showcases Cambodia's rich heritage to the world.</p>
+      <div class="eco-card-contact">📞 +855 15 960 730</div>
+    </div>
+
+    <!-- Media -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">Media & Production</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Creative Production</span>
+      <div class="eco-card-icon">🎬</div>
+      <div class="eco-card-name">PINEX Pro Co., Ltd.</div>
+      <div class="eco-card-spec">Event Management, Studio & Media Production</div>
+      <p class="eco-card-desc">A full-service production house delivering high-impact commercial advertising, corporate branding, MV, TVC, cinematic productions, TV shows, and event coverage. From creative concept to final cut, PINEX Pro crafts visual narratives that captivate and inspire audiences.</p>
+      <div class="eco-card-contact">📞 +855 11 792 5725</div>
+    </div>
+
+    <!-- Beauty -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">PR Services & Beauty</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Beauty & Wellness</span>
+      <div class="eco-card-icon">✨</div>
+      <div class="eco-card-name">PINEX Beauty & Salon</div>
+      <div class="eco-card-spec">Hair, Nails, Massage & Aesthetic Services</div>
+      <p class="eco-card-desc">A premier beauty and wellness brand bringing internationally trained professionals to Cambodia. Offering precision haircuts, advanced coloring, nail art, facial and body massage, and lash services — all delivered with luxurious, personalized care that empowers clients to look and feel their best.</p>
+      <div class="eco-card-contact">📞 +855 92 771 770</div>
+    </div>
+
+    <!-- Technology -->
+    <div class="eco-category-banner">
+      <span class="eco-category-label">E-Commerce & Technology</span>
+      <div class="eco-category-line"></div>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Digital Solutions</span>
+      <div class="eco-card-icon">⚡</div>
+      <div class="eco-card-name">OPS Solutions Co., Ltd.</div>
+      <div class="eco-card-spec">Software, Web Design & Business Tech</div>
+      <p class="eco-card-desc">Cambodia's forward-thinking technology partner for SMEs and enterprises. Specializing in custom software development, website design, digital systems integration, e-commerce platforms, and business technology consulting — enabling businesses to transform digitally and grow sustainably in a connected world.</p>
+    </div>
+
+    <div class="eco-card reveal">
+      <span class="eco-card-tag">Social Commerce</span>
+      <div class="eco-card-icon">🛍️</div>
+      <div class="eco-card-name">Ballangk Mall Co., Ltd.</div>
+      <div class="eco-card-spec">Social Commerce E-Commerce Platform</div>
+      <p class="eco-card-desc">Cambodia's innovative social commerce platform integrating shopping, affiliate earning, KOL live selling, and secure payments into one transparent ecosystem. Built on the principle of "Safe to Shop, Fair to Earn" — Ballangk Mall redefines retail for the digital generation.</p>
+      <div class="eco-card-contact">🌐 www.ballangkmall.com</div>
+    </div>
+
+  </div>
+
+  <!-- Ecosystem Flow -->
+  <div class="flow-container reveal">
+    <div class="flow-title">One Holding. Many Strengths. Infinite Synergies.</div>
+    <div class="flow-center">
+      <div class="flow-hub">UNI</div>
+    </div>
+    <div class="flow-spokes" style="margin-top:32px;">
+      <div class="flow-spoke"><span class="flow-spoke-icon">🏗️</span>Real Estate</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">📊</span>Finance</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">🌍</span>Trading</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">🌱</span>Agro</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">🏺</span>Handicraft</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">🎬</span>Media</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">✨</span>Beauty</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">⚡</span>Technology</div>
+      <div class="flow-spoke"><span class="flow-spoke-icon">🛍️</span>Commerce</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAIRWOMAN -->
+<section id="chairwoman">
+  <div class="chair-grid">
+    <div class="chair-portrait-wrap reveal-left">
+      <div class="chair-portrait-bg">
+        <div class="chair-portrait-inner">👩‍💼</div>
+        <div class="chair-portrait-badge">
+          <div class="chair-portrait-badge-name">Madam Phiroum Pin</div>
+          <div class="chair-portrait-badge-title">Chairwoman & Founder, UNI Holdings LLC</div>
+        </div>
+      </div>
+      <div class="chair-degree-badge">
+        <strong>Bachelor's Degree</strong>
+        Business Administration<br>
+        National University of Management (NUM)
+      </div>
+    </div>
+    <div class="chair-content reveal-right">
+      <div class="section-tag">Leadership</div>
+      <h2 class="section-title">Visionary Founder, <span class="accent">Ecosystem Architect</span></h2>
+      <p class="chair-bio">
+        Madam Phiroum Pin is the founder and strategic architect of UNI Holdings LLC — a remarkable entrepreneur who built and scaled nine distinct companies from the ground up, uniting them into a single, high-performing holding group.
+      </p>
+      <p class="chair-bio">
+        Holding a Bachelor's Degree in Business Administration from the National University of Management (NUM), Madam Pin brings a management philosophy grounded in integrity, clear communication, and collaborative vision. Her hands-on approach to each business she builds has been the cornerstone of UNI Holdings' rapid and sustainable growth.
+      </p>
+      <p class="chair-bio">
+        Today, she is focused on identifying new strategic opportunities to expand UNI Holdings' reach — guiding its evolution as both a Cambodian institution and a regional powerhouse.
+      </p>
+      <div class="chair-quote">
+        Don't just build a company — build an ecosystem where everyone grows.
+        <div class="chair-quote-attr">— Madam Phiroum Pin, Chairwoman</div>
+      </div>
+      <div class="chair-pillars">
+        <span class="chair-pillar">Integrity</span>
+        <span class="chair-pillar">Strategic Vision</span>
+        <span class="chair-pillar">Collaboration</span>
+        <span class="chair-pillar">Sustainable Growth</span>
+        <span class="chair-pillar">Ecosystem Thinking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY JOIN -->
+<section id="careers">
+  <div class="reveal" style="text-align:center; max-width: 640px; margin: 0 auto;">
+    <div class="section-tag" style="justify-content: center;">Join Our Team</div>
+    <h2 class="section-title">Why Build Your Career <span class="accent">With UNI?</span></h2>
+    <p class="section-desc" style="margin: 0 auto;">We're not just building businesses — we're building careers, communities, and a future Cambodia can be proud of. Join an ecosystem where your growth is our mission.</p>
+  </div>
+
+  <div class="careers-grid">
+    <div class="careers-features">
+      <div class="feature-row reveal">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-text-wrap">
+          <div class="feature-title">Multi-Industry Exposure</div>
+          <div class="feature-desc">Work across real estate, finance, technology, media, and more — gaining diverse experience that accelerates your professional growth in ways a single-industry company never could.</div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-icon">💡</div>
+        <div class="feature-text-wrap">
+          <div class="feature-title">Culture of Innovation</div>
+          <div class="feature-desc">We challenge the status quo. Ideas are welcomed, tested, and rewarded. Whether you're launching a product or streamlining a process, your initiative matters here.</div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-icon">📚</div>
+        <div class="feature-text-wrap">
+          <div class="feature-title">Continuous Learning</div>
+          <div class="feature-desc">From mentorship under experienced leaders to cross-company learning programs, we invest deeply in your professional and personal development at every stage of your journey.</div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-icon">🌏</div>
+        <div class="feature-text-wrap">
+          <div class="feature-title">Regional Expansion Vision</div>
+          <div class="feature-desc">UNI Holdings is actively growing beyond Cambodia's borders. Join us at the right moment — when ambition meets opportunity — and grow with us into new markets and frontiers.</div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-icon">🤝</div>
+        <div class="feature-text-wrap">
+          <div class="feature-title">Collaborative, People-First Culture</div>
+          <div class="feature-desc">Our foundation is built on trust, transparency, and teamwork. At UNI, you're not just an employee — you're a valued member of an ecosystem that grows together.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="careers-visual reveal-right">
+      <div class="careers-visual-title">Become Part of Something Bigger</div>
+      <div class="careers-visual-sub">UNI Holdings is expanding. We're looking for talented, driven, and curious individuals who want to shape the future of Cambodian industry.</div>
+      <div class="careers-stats">
+        <div class="careers-stat">
+          <div class="careers-stat-num"><span class="counter" data-target="9">0</span>+</div>
+          <div class="careers-stat-label">Companies to grow with</div>
+        </div>
+        <div class="careers-stat">
+          <div class="careers-stat-num"><span class="counter" data-target="7">0</span></div>
+          <div class="careers-stat-label">Industries represented</div>
+        </div>
+        <div class="careers-stat">
+          <div class="careers-stat-num"><span class="counter" data-target="100">0</span>%</div>
+          <div class="careers-stat-label">Commitment to your growth</div>
+        </div>
+        <div class="careers-stat">
+          <div class="careers-stat-num"><span class="counter" data-target="1">0</span></div>
+          <div class="careers-stat-label">Unified ecosystem culture</div>
+        </div>
+      </div>
+      <div class="careers-cta">
+        <a href="#contact" class="btn-primary" style="width:100%; justify-content:center; margin-top:32px;">Explore Opportunities →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal" style="text-align:center; max-width: 640px; margin: 0 auto 60px;">
+    <div class="section-tag" style="justify-content:center;">Get In Touch</div>
+    <h2 class="section-title">Let's Build <span class="accent">Something Together</span></h2>
+    <p class="section-desc" style="margin:0 auto;">Whether you're a potential business partner, investor, or a talented professional ready to join our ecosystem — we'd love to hear from you.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal-left">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value"><a href="tel:+85596262609 8">+855 96 2626 098</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-item-label">Website</div>
+          <div class="contact-item-value"><a href="https://www.uni855.com" target="_blank" rel="noopener">www.uni855.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Address</div>
+          <div class="contact-item-value">TK Roundabout, 2nd Floor, Street 289<br>Sangkat Beoung Kak II, Toul Kork<br>Phnom Penh, Cambodia</div>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="https://t.me/+85596262609 8" class="contact-btn contact-btn-telegram" target="_blank" rel="noopener">
+          <span class="contact-btn-icon">✈️</span> Message on Telegram
+        </a>
+        <a href="https://wa.me/85596262609 8" class="contact-btn contact-btn-whatsapp" target="_blank" rel="noopener">
+          <span class="contact-btn-icon">💬</span> Message on WhatsApp
+        </a>
+        <a href="https://www.uni855.com" class="contact-btn contact-btn-web" target="_blank" rel="noopener">
+          <span class="contact-btn-icon">🌐</span> Visit Official Website
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-map reveal-right">
+      <div class="contact-map-header">
+        <div class="contact-map-title">UNI Holdings LLC — Headquarters</div>
+        <div class="contact-map-sub">Located in the heart of Phnom Penh's business district</div>
+      </div>
+      <div class="contact-map-body">
+        <div class="map-address-block">
+          <strong>📍 UNI Holdings LLC</strong>
+          TK Roundabout, 2nd Floor, Street 289<br>
+          Sangkat Beoung Kak II, Toul Kork<br>
+          Phnom Penh, Cambodia<br><br>
+          <strong>🕐 Business Hours</strong>
+          Monday – Saturday: 8:00 AM – 6:00 PM<br>
+          Sunday: By appointment
+        </div>
+        <div style="margin-top: 24px; border-radius: 12px; overflow: hidden; height: 240px;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.5!2d104.9282!3d11.5761!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109519db52fe073%3A0xd7aea6d0d83f9de9!2sToul%20Kork%2C%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1700000000000!5m2!1sen!2skh"
+            width="100%" height="240" style="border:0; display:block;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="UNI Holdings Location">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">U</div>
+        <span class="footer-logo-name">UNI Holdings LLC</span>
+      </div>
+      <p class="footer-brand-desc">
+        A diverse ecosystem of companies committed to innovation, excellence, and collaboration — empowering industries and transforming lives across Cambodia and beyond.
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About UNI</a></li>
+        <li><a href="#ecosystem">Our Ecosystem</a></li>
+        <li><a href="#chairwoman">Leadership</a></li>
+        <li><a href="#careers">Careers</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Companies</div>
+      <ul class="footer-links">
+        <li><a href="#ecosystem">Unique Noble Investment</a></li>
+        <li><a href="#ecosystem">ID Capital Plc</a></li>
+        <li><a href="#ecosystem">Unique Noble Trading</a></li>
+        <li><a href="#ecosystem">PINEX Agro</a></li>
+        <li><a href="#ecosystem">Sovannaphumi</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">More Companies</div>
+      <ul class="footer-links">
+        <li><a href="#ecosystem">PINEX Pro</a></li>
+        <li><a href="#ecosystem">PINEX Beauty & Salon</a></li>
+        <li><a href="#ecosystem">OPS Solutions</a></li>
+        <li><a href="https://www.ballangkmall.com" target="_blank" rel="noopener">Ballangk Mall</a></li>
+        <li><a href="https://www.uni855.com" target="_blank" rel="noopener">uni855.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 <span>UNI Holdings LLC</span>. All rights reserved. Empowering Industries, Transforming Lives.</div>
+    <div class="footer-socials">
+      <a href="https://www.uni855.com" class="footer-social" title="Website" target="_blank" rel="noopener">🌐</a>
+      <a href="tel:+85596262609 8" class="footer-social" title="Call">📞</a>
+      <a href="https://t.me/+85596262609 8" class="footer-social" title="Telegram" target="_blank" rel="noopener">✈️</a>
+      <a href="https://wa.me/85596262609 8" class="footer-social" title="WhatsApp" target="_blank" rel="noopener">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="float-cta">
+  <button class="float-btn float-btn-up" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  <a href="https://wa.me/85596262609 8" class="float-btn float-btn-wa" title="WhatsApp" target="_blank" rel="noopener">💬</a>
+  <a href="https://t.me/+85596262609 8" class="float-btn float-btn-tg" title="Telegram" target="_blank" rel="noopener">✈️</a>
+</div>
+
+<script>
+// ---- NAV SCROLL ----
+const nav = document.getElementById('nav');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+});
+
+// ---- MOBILE MENU ----
+const mobileToggle = document.getElementById('mobileToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// ---- REVEAL ON SCROLL ----
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ---- COUNTER ANIMATION ----
+function animateCounter(el, target, duration = 1500) {
+  let start = null;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target);
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(step);
+}
+
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.target);
+      animateCounter(e.target, target);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+// ---- STAGGER REVEAL FOR ECO CARDS ----
+const cards = document.querySelectorAll('.eco-card');
+cards.forEach((card, i) => {
+  card.style.transitionDelay = `${(i % 3) * 0.1}s`;
+});
+
+// ---- FLOW SPOKE ANIMATION ----
+const spokes = document.querySelectorAll('.flow-spoke');
+spokes.forEach((sp, i) => {
+  sp.style.animationDelay = `${i * 0.15}s`;
+});
+</script>
+</body>
+</html>
